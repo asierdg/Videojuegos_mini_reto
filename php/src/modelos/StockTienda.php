@@ -8,6 +8,8 @@ class StockTienda {
     private $precioSeminuevo;
     private $precioCompraGame;
     private $unidades;
+    private $movimientos = []; // relación 1:N con RegistroMovimiento
+
 
     public function __construct($idStock, $idTiendaFk, $idVideojuegoFk, $idPlataformaFk, $precioNuevo, $precioSeminuevo, $precioCompraGame, $unidades) {
         $this->idStock = $idStock;
@@ -82,6 +84,16 @@ class StockTienda {
 
     public function setUnidades($unidades) {
         $this->unidades = $unidades;
+    }
+
+    // relación 1:N con RegistroMovimiento
+    public function getMovimientos(){
+        return $this->movimientos;
+    }
+
+    // para rellenar el array movimientos
+    public function addMovimientos($movimientoNuevo){
+        $this->movimientos[]=$movimientoNuevo;
     }
 }
 ?>

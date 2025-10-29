@@ -4,6 +4,8 @@ class Videojuego {
     private $titulo;
     private $anoPublicacion;
     private $estudioDesarrollo;
+    private $stock = []; // relación 1:N con StockTienda
+
 
     public function __construct($idVideojuego, $titulo, $anoPublicacion, $estudioDesarrollo) {
         $this->idVideojuego = $idVideojuego;
@@ -42,6 +44,16 @@ class Videojuego {
 
     public function setEstudioDesarrollo($estudioDesarrollo) {
         $this->estudioDesarrollo = $estudioDesarrollo;
+    }
+
+    // relación 1:N con StockTienda
+    public function getStock(){
+        return $this->stock;
+    }
+
+    // para rellenar el array stock
+    public function addStock($stockNuevo){
+        $this->stock[]=$stockNuevo;
     }
 }
 ?>

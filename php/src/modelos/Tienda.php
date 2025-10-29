@@ -2,11 +2,15 @@
 class Tienda {
     private $idTienda;
     private $direccion;
-    private $trabajadores = []; // relación 1:N con Trabajador, creo que es con array, no se si hay listas en php
+    private $pais;
+    private $trabajadores = []; // relación 1:N con Trabajador, creo que es con array
+    private $stock = []; // relación 1:N con StockTienda
 
-    public function __construct($idTienda, $direccion) {
+
+    public function __construct($idTienda, $direccion,$pais) {
         $this->idTienda = $idTienda;
         $this->direccion = $direccion;
+        $this->pais= $pais;
     }
 
     public function getIdTienda() {
@@ -25,12 +29,32 @@ class Tienda {
         $this->direccion = $direccion;
     }
 
+    public function getPais() {
+        return $this->pais;
+    }
+
+    public function setPais($pais) {
+        $this->pais = $pais;
+    }
+
+    // relacion 1:N con trabajadores
     public function getTrabajadores() {
         return $this->trabajadores;
     }
 
-    public function setTrabajadores($trabajadores) {
-        $this->trabajadores = $trabajadores;
+    //para rellenar el array trabajadores
+    public function addTrabajador($trabajadorNuevo) {
+        $this->trabajadores[]=$trabajadorNuevo;
+    }
+
+    // relación 1:N con StockTienda
+    public function getStock(){
+        return $this->stock;
+    }
+
+    // para rellenar el array stock
+    public function addStock($stockNuevo){
+        $this->stock[]=$stockNuevo;
     }
 }
 ?>

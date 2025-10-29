@@ -9,6 +9,8 @@ class Trabajador {
     private $usuario;
     private $contrasena;
     private $estado;
+    private $registros = []; // relación 1:N con RegistroMovimiento
+
 
     public function __construct($dni, $idTiendaFk, $nombre, $apellidos, $fechaNacimiento, $email, $usuario, $contrasena, $estado) {
         $this->dni = $dni;
@@ -93,5 +95,16 @@ class Trabajador {
     public function setEstado($estado) {
         $this->estado = $estado;
     }
+
+    // relación 1:N con RegistroMovimiento
+    public function getRegistros(){
+        return $this->registros;
+    }
+
+    //para rellenar el array getRegistros
+    public function addRegistros($registroNuevo){
+        $this->registros[]=$registroNuevo;
+    }
+
 }
 ?>
