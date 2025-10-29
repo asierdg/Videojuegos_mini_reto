@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="php/estilos/css/bootstrap.min.css">
+    <link rel="stylesheet" href="php/estilos/estilos.css">
+    <script src="php/estilos/js/bootstrap.bundle.min.js"></script>
+
+</head>
+<body>
+  <div class="container mt-5">
+    <h1 class="text-center">Prueba de Bootstrap</h1>
+    
+    <button class="btn btn-primary" onclick="mostrarAlerta()">Haz clic</button>
+    
+    <div id="alerta" class="alert alert-success mt-3 d-none" role="alert">
+      ¡Bootstrap está funcionando correctamente!
+    </div>
+  </div>
+
+  <script>
+    function mostrarAlerta() {
+      document.getElementById('alerta').classList.remove('d-none');
+    }
+  </script>
+
+  
+</body>
+
+</html>

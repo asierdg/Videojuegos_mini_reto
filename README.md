@@ -71,3 +71,51 @@ issues, projects,...
 PD: Hacer los tests unitarios y que funcionen tiene premio (en forma de nota). 
 
 Suerte y caña 
+
+
+## 🛠️ Uso y actualización de Bootstrap
+
+### ✅ Bootstrap ya está incluido
+
+Este proyecto ya incluye Bootstrap 5.3.2 en la carpeta `php/estilos/`, por lo que **no es necesario instalarlo ni usar npm** para que funcione. Puedes usar todos los estilos y componentes directamente sin configuración adicional.
+
+---
+
+### 🔄 ¿Y si alguien quiere actualizar Bootstrap?
+
+Si algún miembro del equipo desea **actualizar Bootstrap** o trabajar con otras dependencias usando `npm`, puede hacerlo siguiendo estos pasos:
+
+---
+
+## 📦 Instalación de Node.js y dependencias
+
+1. Verificar si Node.js ya está instalado
+
+Abrir una terminal y ejecutar:
+
+```bash
+node -v
+Si aparece una versión (por ejemplo, v18.17.1), ya está instalado.
+
+2. Instalar Node.js (si no lo tienes)
+Ir a https://nodejs.org y descargar la versión recomendada para tu sistema operativo.
+
+Instalar como cualquier otro programa.
+
+3. Instalar dependencias del proyecto
+Una vez instalado Node.js, abrir una terminal en la raíz del proyecto y ejecutar:
+npm install
+Esto instalará todas las dependencias definidas en package.json, incluyendo Bootstrap.
+
+4. Actualizar Bootstrap (opcional)
+Para actualizar Bootstrap a la última versión disponible:
+npm update bootstrap
+Luego, copiar los archivos actualizados desde:
+node_modules/bootstrap/dist/css/bootstrap.min.css
+node_modules/bootstrap/dist/js/bootstrap.bundle.min.js
+a la carpeta:
+php/estilos/
+🚫 Importante: no subir node_modules a Git
+La carpeta node_modules/ contiene miles de archivos y no debe subirse al repositorio. Para evitarlo, asegúrate de que el archivo .gitignore incluya esta línea:
+node_modules/
+Esto garantiza que Git ignore esa carpeta y mantenga el repositorio limpio y ligero
