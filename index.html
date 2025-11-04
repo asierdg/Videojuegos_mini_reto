@@ -3,30 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="php/estilos/css/bootstrap.min.css">
+    <title>Página Principal del Game</title>
     <link rel="stylesheet" href="php/estilos/estilos.css">
-    <script src="php/estilos/js/bootstrap.bundle.min.js"></script>
-
+    <link rel="icon" href="imagenes/ongiEtorriArgazki.jpg">
 </head>
-<body>
-  <div class="container mt-5">
-    <h1 class="text-center">Prueba de Bootstrap</h1>
-    
-    <button class="btn btn-primary" onclick="mostrarAlerta()">Haz clic</button>
-    
-    <div id="alerta" class="alert alert-success mt-3 d-none" role="alert">
-      ¡Bootstrap está funcionando correctamente!
+<body class="pagina_fondo">
+    <div class="contenedor">
+        <h1 class="titulo_principal">PÁGINA PRINCIPAL DEL GAME</h1>
+        <p class="texto_descriptivo">
+            Bienvenido a la página principal de GAME. Prepárate para comenzar tu aventura.
+        </p>
+        <a href="#"><button class="boton_accion">Comenzar</button></a>
     </div>
-  </div>
-
-  <script>
-    function mostrarAlerta() {
-      document.getElementById('alerta').classList.remove('d-none');
-    }
-  </script>
-
-  
 </body>
-
 </html>
