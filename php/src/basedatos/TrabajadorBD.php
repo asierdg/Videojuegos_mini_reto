@@ -2,7 +2,7 @@
 include_once __DIR__ . "/conexionBD.php";
 include_once __DIR__ . "/../modelos/Trabajador.php";
 
-$conexion = conexionBD();
+$conexion = conexionBD();//creo que hay que quitarlo
 
 class TrabajadorBD
 {
