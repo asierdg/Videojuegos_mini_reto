@@ -85,6 +85,42 @@ class TrabajadorBD
 
         return $resultado ? true : false;
     }
+
+    public static function obtenerPorTienda($idTienda) {
+        $conexion = conexionBD();
+
+        $consulta = $conexion->prepare("SELECT dni, id_tienda_fk, nombre, apellidos, fecha_nacimiento, email, usuario, contrasena, estado FROM trabajador WHERE id_tienda_fk = ?");
+
+        if (!$consulta) {
+            die("Error al preparar la consulta de trabajadores: " . $conexion->error);
+        }
+
+        $consulta->bind_param("i", $idTienda);
+        $consulta->execute();
+        $resultado = $consulta->get_result();
+
+        $trabajadores = [];
+        while ($fila = $resultado->fetch_assoc()) {
+            $trabajadores[] = new Trabajador(
+                $fila['dni'],
+                $fila['id_tienda_fk'],
+                $fila['nombre'],
+                $fila['apellidos'],
+                $fila['fecha_nacimiento'],
+                $fila['email'],
+                $fila['usuario'],
+                $fila['contrasena'],
+                $fila['estado']
+            );
+
+        }
+
+        $consulta->close();
+        $conexion->close();
+
+        return $trabajadores;
+    }
+
 }
 
 

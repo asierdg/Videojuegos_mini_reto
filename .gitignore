@@ -44,5 +44,5 @@ build/
 *.dll
 
 # Ficheros de prueba
-test.php
+#test.php
 
