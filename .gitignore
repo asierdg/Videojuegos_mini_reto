@@ -42,3 +42,7 @@ build/
 *.out
 *.exe
 *.dll
+
+# Ficheros de prueba
+#test.php
+
