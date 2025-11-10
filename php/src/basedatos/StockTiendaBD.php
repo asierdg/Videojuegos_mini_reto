@@ -1,4 +1,4 @@
-<?php
+<?php 
 include_once __DIR__ . "/conexionBD.php";
 include_once __DIR__ . "/../modelos/StockTienda.php";
 include_once __DIR__ . "/../modelos/RegistroMovimiento.php";
