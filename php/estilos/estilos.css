@@ -3,57 +3,77 @@
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
-    justify-content: center;   /* centra horizontal */
-    align-items: center;       /* centra vertical */
-    background-image: url('/php/estilos/imagenes/istockphoto-1560833158-612x612.jpg'); /* tu imagen local */
+    flex-direction: column;
+    background-image: url('imagenes/istockphoto-1560833158-612x612.jpg');
     background-size: cover;
     background-position: center;
 }
 
-/* Caja del login */
+/* Caja del login y header/footer */
 .contenedor_login {
     background: rgba(0, 0, 0, 0.7);
-    padding: 50px 40px;
+    padding: 20px 30px;
     border-radius: 15px;
     box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    color: #fff;
     text-align: center;
-    width: 100%;
-    max-width: 380px;
-    font-family: Georgia, 'Times New Roman', Times, serif;
+    margin: 10px;
 }
 
-/* Título */
+/* Títulos */
 .titulo_principal {
-    margin-bottom: 15px;
     color: #ffffff;
     font-size: 2em;
     text-shadow: 2px 2px 6px rgba(0,0,0,0.9);
+    margin-bottom: 15px;
 }
 
 /* Texto descriptivo */
 .texto_descriptivo {
-    margin-bottom: 25px;
     color: #dcdcdc;
     font-size: 1em;
+    margin-bottom: 15px;
 }
 
-/* Formulario */
-.formulario_login {
+/* Tarjetas de secciones */
+.section-card {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    color: #ffffff;
+    font-family: Georgia, 'Times New Roman', Times, serif;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
 }
 
-/* Campos de entrada */
-.formulario_login input {
-    padding: 12px;
-    border-radius: 8px;
-    border: none;
+.section-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+}
+
+.section-card img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+}
+
+.section-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+.section-card p {
     font-size: 1em;
-    outline: none;
-    background: rgba(255,255,255,0.9);
+    color: #dcdcdc;
 }
 
 /* Botón morado */
@@ -67,9 +87,27 @@
     font-size: 1em;
     font-weight: bold;
     transition: transform 0.2s ease, background 0.3s ease;
+    margin-top: 10px;
 }
 
 .boton_accion:hover {
     background: linear-gradient(135deg, #8e24aa, #4a148c);
     transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    background: rgba(13, 27, 42, 0.9);
+    color: #ffffff;
+    padding: 2rem;
+    margin-top: auto;
+}
+
+footer a {
+    color: #ffc300;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
 }
