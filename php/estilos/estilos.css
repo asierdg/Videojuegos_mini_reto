@@ -122,3 +122,37 @@ footer a {
 footer a:hover {
     text-decoration: underline;
 }
+
+.formulario_login {
+    width: 100%;
+    max-width: 350px;
+    margin: 15px auto 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+}
+
+.campo_input {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.campo_input input,
+.campo_input select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: white;
+    border: 1px solid #b00284;
+    color: black;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.campo_input input::placeholder {
+    color: #777;
+}
+
+

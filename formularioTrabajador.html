@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de empleados - Game</title>
+
+    <link rel="stylesheet" href="php/estilos/estilos.css">
+    <link rel="icon" href="/php/estilos/imagenes/Game-logo.png">
+</head>
+<body class="pagina_fondo">
+
+    <div class="contenedor_login">
+        <h1 class="titulo_principal">REGISTRO DE EMPLEADOS</h1>
+        <p class="texto_descriptivo">Introduce los datos del nuevo trabajador</p>
+
+        <form class="formulario_login" action="php/src/basedatos/registroEmpleadoBD.php" method="post">
+
+            <!-- DNI -->
+            <div class="campo_input">
+                <input type="text" name="dni" placeholder="DNI" required>
+            </div>
+
+            <!-- ID de la tienda -->
+            <div class="campo_input">
+                <input type="number" name="id_tienda_fk" placeholder="ID Tienda" required>
+            </div>
+
+            <!-- Nombre -->
+            <div class="campo_input">
+                <input type="text" name="nombre" placeholder="Nombre" required>
+            </div>
+
+            <!-- Apellidos -->
+            <div class="campo_input">
+                <input type="text" name="apellidos" placeholder="Apellidos" required>
+            </div>
+
+            <!-- Fecha de nacimiento -->
+            <div class="campo_input">
+                <input type="date" name="fecha_nacimiento" required>
+            </div>
+
+            <!-- Email -->
+            <div class="campo_input">
+                <input type="email" name="email" placeholder="Correo electrónico" required>
+            </div>
+
+            <!-- Usuario -->
+            <div class="campo_input">
+                <input type="text" name="usuario" placeholder="Usuario" required>
+            </div>
+
+            <!-- Contraseña -->
+            <div class="campo_input">
+                <input type="password" name="contrasena" placeholder="Contraseña" required>
+            </div>
+
+            <!-- Repetir contraseña -->
+            <div class="campo_input">
+                <input type="password" name="contrasena_repetida" placeholder="Repite la contraseña" required>
+            </div>
+
+            <!-- Estado del empleado -->
+            <div class="campo_input">
+                <select name="estado" required>
+                    <option value="" disabled selected>Estado</option>
+                    <option value="activo">Activo</option>
+                    <option value="inactivo">Inactivo</option>
+                </select>
+            </div>
+
+            <button type="submit" class="boton_accion">Registrar empleado</button>
+        </form>
+
+        <!-- Enlace opcional -->
+        <p class="texto_descriptivo" style="margin-top: 15px;">
+            ¿Empleado ya creado? 
+            <a href="login.html" style="color:#b00284;">Iniciar sesión</a>
+        </p>
+    </div>
+
+</body>
+</html>
