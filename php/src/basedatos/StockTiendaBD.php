@@ -1,11 +1,15 @@
-<?php 
+<?php
 include_once __DIR__ . "/conexionBD.php";
 include_once __DIR__ . "/../modelos/StockTienda.php";
 include_once __DIR__ . "/../modelos/RegistroMovimiento.php";
+include_once __DIR__ . "/RegistroMovimientoBD.php";
 
-class StockTiendaBD {
 
-    public static function insertarStock(StockTienda $stock, $dniTrabajador,$tipoMovimiento) {
+class StockTiendaBD
+{
+
+    public static function insertarStock(StockTienda $stock, $dniTrabajador, $tipoMovimiento)
+    {
         $conexion = conexionBD();
 
         // Verificar si ya existe ese stock (misma tienda, videojuego y plataforma)
@@ -50,26 +54,15 @@ class StockTiendaBD {
 
         $stmt->close();
 
-        // Registrar movimiento en RegistroMovimiento
-        $sqlMovimiento = "INSERT INTO registromovimiento (dni_trabajador_fk, id_stock_fk, tipo_movimiento) VALUES (?, ?, ?)";
+        // Registrar movimiento en RegistroMovimiento        
+        $resultadoMovimiento = RegistroMovimientoBD::insertarMovimiento($dniTrabajador, $idStockInsertado, $tipoMovimiento);
 
-
-        $stmtMov = $conexion->prepare($sqlMovimiento);
-        if (!$stmtMov) {
-            die("Error en la preparación del insert de la tabla Movimiento: " . $conexion->error);
-        }
-
-        $stmtMov->bind_param("sis", $dniTrabajador, $idStockInsertado, $tipoMovimiento);
-
-        $resultadoMovimiento = $stmtMov->execute();
-
-        $stmtMov->close();
         $conexion->close();
-
         return ($resultadoStock && $resultadoMovimiento) ? true : false;
     }
 
-    public static function actualizarStock($idTiendaFk, $idVideojuegoFk, $idPlataformaFk, $cantidad, $tipoMovimiento, $dniTrabajador) {
+    public static function actualizarStock($idTiendaFk, $idVideojuegoFk, $idPlataformaFk, $cantidad, $tipoMovimiento, $dniTrabajador, $precioNuevo, $precioSeminuevo, $precioCompraGame)
+    {
         $conexion = conexionBD();
 
         // Buscar el stock existente
@@ -99,32 +92,28 @@ class StockTiendaBD {
             return "tipo_invalido";
         }
 
-        // Actualizar unidades en stock
-        $update = $conexion->prepare("UPDATE stocktienda SET unidades = ? WHERE id_stock = ?");
+        // Actualizar unidades y precios en stock
+        $update = $conexion->prepare("UPDATE stocktienda 
+            SET unidades = ?, precio_nuevo = ?, precio_seminuevo = ?, precio_compra_game = ? 
+            WHERE id_stock = ?");
         if (!$update) {
             die("Error al preparar la actualización de stock: " . $conexion->error);
         }
 
-        $update->bind_param("ii", $nuevasUnidades, $idStock);
+        $update->bind_param("idddi", $nuevasUnidades, $precioNuevo, $precioSeminuevo, $precioCompraGame, $idStock);
         $resultadoUpdate = $update->execute();
         $update->close();
 
         // Registrar movimiento
-        $mov = $conexion->prepare("INSERT INTO registromovimiento (dni_trabajador_fk, id_stock_fk, tipo_movimiento) VALUES (?, ?, ?)");
-        if (!$mov) {
-            die("Error al preparar el registro de movimiento: " . $conexion->error);
-        }
-
-        $mov->bind_param("sis", $dniTrabajador, $idStock, $tipoMovimiento);
-        $resultadoMov = $mov->execute();
-        $mov->close();
+        $resultadoMov = RegistroMovimientoBD::insertarMovimiento($dniTrabajador, $idStock, $tipoMovimiento);
 
         $conexion->close();
-        //devolvemos si hemos podido realizar el update en stockTienda y la insert an registroMovimiento
         return ($resultadoUpdate && $resultadoMov) ? true : false;
     }
 
-    public static function obtenerVideojuegosPorPlataforma($idTienda, $plataformaNombre) {
+
+    public static function obtenerVideojuegosPorPlataforma($idTienda, $plataformaNombre)
+    {
         $conexion = conexionBD();
 
         $sql = "SELECT v.titulo, v.ano_publicacion, v.estudio_desarrollo, s.precio_nuevo, s.precio_seminuevo, s.unidades
@@ -153,7 +142,8 @@ class StockTiendaBD {
         return $videojuegos;
     }
 
-    public static function obtenerPorTienda($idTienda) {
+    public static function obtenerPorTienda($idTienda)
+    {
         $conexion = conexionBD();
 
         $sql = "SELECT id_stock, id_tienda_fk, id_videojuego_fk, id_plataforma_fk, precio_nuevo, precio_seminuevo, precio_compra_game, unidades
@@ -188,8 +178,24 @@ class StockTiendaBD {
 
         return $stocks;
     }
-    
 
+    public static function existeStock($idTiendaFk, $idVideojuegoFk, $idPlataformaFk) {
+        $conexion = conexionBD();
+        $consulta = $conexion->prepare("SELECT id_stock FROM stocktienda WHERE id_tienda_fk = ? AND id_videojuego_fk = ? AND id_plataforma_fk = ?");
+        if (!$consulta) {
+            die("Error al preparar la verificación de stock existente: " . $conexion->error);
+        }
 
+        $consulta->bind_param("iii", $idTiendaFk, $idVideojuegoFk, $idPlataformaFk);
+        $consulta->execute();
+        $resultado = $consulta->get_result();
+
+        $existe = $resultado->fetch_assoc() ? true : false;
+
+        $consulta->close();
+        $conexion->close();
+
+        return $existe;
+    }
 
 }

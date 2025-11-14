@@ -39,4 +39,30 @@ class PlataformaBD {
 
         return $resultadoInsert ? true : false;
     }
+
+    public static function obtenerTodas() {
+        $conexion = conexionBD();
+
+        $sql = "SELECT id_plataforma, nombre FROM plataforma";
+        $consulta = $conexion->prepare($sql);
+        if (!$consulta) {
+            die("Error al preparar la consulta de plataformas: " . $conexion->error);
+        }
+
+        $consulta->execute();
+        $resultado = $consulta->get_result();
+
+        $plataformas = [];
+        while ($fila = $resultado->fetch_assoc()) {
+            $plataformas[] = new Plataforma(
+                $fila['id_plataforma'],
+                $fila['nombre']
+            );
+        }
+
+        $consulta->close();
+        $conexion->close();
+
+        return $plataformas;
+    }
 }
