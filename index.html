@@ -23,17 +23,23 @@
     <!-- TITULO BIENVENIDA -->
     <h2 class="titulo_principal text-center my-5">¡Bienvenido a GAME!</h2>
 
-    <!-- SECCIONES -->
+     <!-- SECCIONES -->
     <div class="container my-5">
         <div class="row justify-content-center">
             <!-- Gestionar Videojuegos -->
-            <a href="formularioGestionStock.php" class="col-md-4 text-decoration-none">
-                <div class="contenedor_index section-card">
+            <div class="col-md-4">
+                <div class="contenedor_index section-card text-center">
                     <img src="php/estilos/imagenes/mandoVideoconsola.png" alt="Videojuegos">
                     <h3 class="titulo_principal">Gestionar videojuegos</h3>
-                    <p class="texto_descriptivo">Altas y bajas de todos los videojuegos del almacén.</p>
+                    <p class="texto_descriptivo">Acceso rápido a stock y datos.</p>
+
+                    <div class="d-flex justify-content-center gap-2 mt-2">
+                        <a href="formularioGestionStock.php" class="btn btn-success btn-sm">Stock</a>
+                        <a href="formularioGestionDatos.php" class="btn btn-primary btn-sm">Datos</a>
+                    </div>
                 </div>
-            </a>
+            </div>
+
 
             <!-- Gestionar Trabajadores -->
             <a href="formularioTrabajador.html" class="col-md-4 text-decoration-none">
