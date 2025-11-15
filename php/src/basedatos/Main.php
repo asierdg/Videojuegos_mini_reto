@@ -27,17 +27,24 @@ class Main {
 
 
 
-   public function cuantosTrabajadores() {
-        $total = 0;
-        //TODO mirar si se puede poner en una tabla más bonito
-        foreach ($this->tiendas as $tienda) {
-            $cantidad = count($tienda->getTrabajadores());
-            echo "Tienda '{$tienda->getDireccion()}': $cantidad trabajadores<br>";
-            $total += $cantidad;
-        }
+public function cuantosTrabajadores() {
+    $total = 0;
 
-        echo "<strong>Total de trabajadores en todas las tiendas: $total</strong><br>";
+    echo "<table border='1' cellpadding='5' cellspacing='0'>";
+    echo "<tr><th>Dirección de la tienda</th><th>Número de trabajadores</th></tr>";
+
+    foreach ($this->tiendas as $tienda) {
+        $cantidad = count($tienda->getTrabajadores());
+        echo "<tr>";
+        echo "<td>{$tienda->getDireccion()}</td>";
+        echo "<td>$cantidad</td>";
+        echo "</tr>";
+        $total += $cantidad;
     }
+
+    echo "<tr><th>Total de trabajadores</th><th>$total</th></tr>";
+    echo "</table>";
+}
 
 
     public function queVideojuegos($plataformaNombre) {

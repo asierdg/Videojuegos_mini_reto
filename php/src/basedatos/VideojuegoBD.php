@@ -42,4 +42,32 @@ class VideojuegoBD {
 
         return $resultadoInsert ? true : false;
     }
+
+    public static function obtenerTodos() {
+        $conexion = conexionBD();
+
+        $sql = "SELECT id_videojuego, titulo, ano_publicacion, estudio_desarrollo FROM videojuego";
+        $consulta = $conexion->prepare($sql);
+        if (!$consulta) {
+            die("Error al preparar la consulta de videojuegos: " . $conexion->error);
+        }
+
+        $consulta->execute();
+        $resultado = $consulta->get_result();
+
+        $videojuegos = [];
+        while ($fila = $resultado->fetch_assoc()) {
+            $videojuegos[] = new Videojuego(
+                $fila['id_videojuego'],
+                $fila['titulo'],
+                $fila['ano_publicacion'],
+                $fila['estudio_desarrollo']
+            );
+        }
+
+        $consulta->close();
+        $conexion->close();
+
+        return $videojuegos;
+    }
 }
