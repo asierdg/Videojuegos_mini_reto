@@ -1,3 +1,9 @@
+<?php
+include_once __DIR__ . "/php/src/basedatos/obtenerTiendas.php";
+
+// Aquí recibimos un array con los IDs disponibles.
+$tiendas = obtenerTiendas();
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,7 +12,7 @@
     <title>Registro de empleados - Game</title>
 
     <link rel="stylesheet" href="php/estilos/estilos.css">
-    <link rel="icon" href="/php/estilos/imagenes/Game-logo.png">
+    <link rel="icon" href="php/estilos/imagenes/Game-logo.png">
 </head>
 <body class="pagina_fondo">
 
@@ -14,54 +20,59 @@
         <h1 class="titulo_principal">REGISTRO DE EMPLEADOS</h1>
         <p class="texto_descriptivo">Introduce los datos del nuevo trabajador</p>
 
-        <form class="formulario_login" action="php/src/basedatos/registroEmpleadoBD.php" method="post">
+        <form class="formulario_login" action="php/src/basedatos/insertarNuevoEmpleado.php" method="post">
 
-            <!-- DNI -->
             <div class="campo_input">
                 <input type="text" name="dni" placeholder="DNI" required>
             </div>
 
-            <!-- ID de la tienda -->
             <div class="campo_input">
-                <input type="number" name="id_tienda_fk" placeholder="ID Tienda" required>
+                <select name="id_tienda_fk" required>
+                    <option value="" disabled selected>Selecciona una tienda</option>
+
+                    <?php
+                    // Si hay tiendas, las mostramos en el desplegable.
+                    if (!empty($tiendas)) {
+                        foreach ($tiendas as $idTienda) {
+                            echo "<option value='$idTienda'>$idTienda</option>";
+                        }
+                    } else {
+                        // Si el array viene vacío, mostramos un mensaje en el select.
+                        echo "<option value='' disabled>No hay tiendas disponibles</option>";
+                    }
+                    ?>
+
+                </select>
             </div>
 
-            <!-- Nombre -->
             <div class="campo_input">
                 <input type="text" name="nombre" placeholder="Nombre" required>
             </div>
 
-            <!-- Apellidos -->
             <div class="campo_input">
                 <input type="text" name="apellidos" placeholder="Apellidos" required>
             </div>
 
-            <!-- Fecha de nacimiento -->
             <div class="campo_input">
                 <input type="date" name="fecha_nacimiento" required>
             </div>
 
-            <!-- Email -->
             <div class="campo_input">
                 <input type="email" name="email" placeholder="Correo electrónico" required>
             </div>
 
-            <!-- Usuario -->
             <div class="campo_input">
                 <input type="text" name="usuario" placeholder="Usuario" required>
             </div>
 
-            <!-- Contraseña -->
             <div class="campo_input">
                 <input type="password" name="contrasena" placeholder="Contraseña" required>
             </div>
 
-            <!-- Repetir contraseña -->
             <div class="campo_input">
                 <input type="password" name="contrasena_repetida" placeholder="Repite la contraseña" required>
             </div>
 
-            <!-- Estado del empleado -->
             <div class="campo_input">
                 <select name="estado" required>
                     <option value="" disabled selected>Estado</option>
@@ -73,9 +84,8 @@
             <button type="submit" class="boton_accion">Registrar empleado</button>
         </form>
 
-        <!-- Enlace opcional -->
         <p class="texto_descriptivo" style="margin-top: 15px;">
-            ¿Empleado ya creado? 
+            ¿Ya existe el empleado? 
             <a href="login.html" style="color:#b00284;">Iniciar sesión</a>
         </p>
     </div>

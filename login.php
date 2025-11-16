@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Game</title>
     <link rel="stylesheet" href="php/estilos/estilos.css">
-    <link rel="icon" href="/php/estilos/imagenes/Game-logo.png">
+    <link rel="icon" href="php/estilos/imagenes/Game-logo.png">
 </head>
 <body class="pagina_fondo">
 
@@ -15,6 +15,7 @@
         <h1 class="titulo_principal">LOGIN - GAME</h1>
         <p class="texto_descriptivo">Introduce tus credenciales para comenzar la aventura</p>
 
+        <!-- Mantenemos el mismo formulario, solo cambiamos la extensión del action -->
         <form class="formulario_login" action="php/src/basedatos/loginBD.php" method="post">
             <div class="campo_input">
                 <input type="text" name="usuario" placeholder="Usuario" required>
