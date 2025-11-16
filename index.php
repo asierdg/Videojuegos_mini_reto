@@ -10,6 +10,7 @@
 
     <!-- CSS propio -->
     <link rel="stylesheet" href="php/estilos/estilos.css">
+    <link rel="icon" href="php/estilos/imagenes/Game-logo.png">
 </head>
 <body class="pagina_fondo">
 
@@ -55,7 +56,7 @@
                 <div class="contenedor_index section-card">
                     <img src="php/estilos/imagenes/lupa.png" alt="Búsquedas">
                     <h3 class="titulo_principal">Búsquedas</h3>
-                    <p class="texto_descriptivo">Listar los datos de los videojuegos y/o trabajadores de la tienda.</p>
+                    <p class="texto_descriptivo">Listar los datos de los videojuegos y trabajadores de la tienda.</p>
                 </div>
             </a>
         </div>
