@@ -8,7 +8,7 @@
 
     <link rel="stylesheet" href="php/estilos/css/bootstrap.min.css">
     <link rel="stylesheet" href="php/estilos/estilos.css">
-    <link rel="icon" href="/php/estilos/imagenes/Game-logo.png">
+    <link rel="icon" href="php/estilos/imagenes/Game-logo.png">
 </head>
 
 <body class="pagina_fondo">

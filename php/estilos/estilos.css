@@ -158,3 +158,47 @@ footer a:hover {
 }
 
 
+/* Tablas */
+.table_container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+/* Estilo base de las tablas */
+.tabla_listado {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 2px solid #b00284;
+    border-radius: 10px;
+    overflow: hidden;
+    color: white;
+}
+
+/* Cabecera de las tablas */
+.tabla_listado th {
+    background: #b00284;
+    color: white;
+    padding: 12px;
+    font-size: 1.1em;
+    text-shadow: 1px 1px 3px black;
+}
+
+/* Celdas de las tablas */
+.tabla_listado td {
+    padding: 10px;
+    border-bottom: 1px solid #333;
+}
+
+/* Alternar colores en cada línea de las tablas */
+.tabla_listado tr:nth-child(even) {
+    background: rgba(20, 20, 20, 0.9);
+}
+
+/* Hover para las tablas */
+.tabla_listado tr:hover {
+    background: rgba(176, 2, 132, 0.4);
+    transition: 0.2s;
+}
