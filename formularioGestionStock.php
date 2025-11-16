@@ -47,7 +47,7 @@
 
         <!-- Imagen derecha -->
         <img src="php/estilos/imagenes/inteligentes.png" alt="INTELigentes" style="max-width:100px;">
-    </header>
+    </header>   
 
 
     <div class="contenedor_login">
