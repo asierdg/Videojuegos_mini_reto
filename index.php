@@ -23,7 +23,7 @@
     <!-- TITULO BIENVENIDA -->
     <h2 class="titulo_principal text-center my-5">¡Bienvenido a GAME!</h2>
 
-     <!-- SECCIONES -->
+    <!-- SECCIONES -->
     <div class="container my-5">
         <div class="row justify-content-center">
             <!-- Gestionar Videojuegos -->
