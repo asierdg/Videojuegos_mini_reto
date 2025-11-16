@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <title>Gestión de Datos - Game</title>
   <link rel="stylesheet" href="php/estilos/css/bootstrap.min.css">
-  <link rel="stylesheet" href="php/estilos/estilos.css">
+  <link rel="stylesheet" href="php/estilos/estilosDatos.css">
   <link rel="icon" href="php/estilos/imagenes/Game-logo.png">
 </head>
 
