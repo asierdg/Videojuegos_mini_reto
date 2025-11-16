@@ -1,6 +1,4 @@
 <?php
-
-
 include_once __DIR__ . "/../basedatos/TiendaBD.php";
 include_once __DIR__ . "/../modelos/Tienda.php";
 
@@ -22,11 +20,7 @@ if (!$pais || !in_array($pais, $permitidos, true)) {
 $resultado = false;
 
 if (empty($errores)) {
-    // id_tienda es autoincremental → pasamos null
     $tienda = new Tienda(null, $direccion, $pais);
-
-    // Se espera que insertarTienda devuelva:
-    // true → insertado, "duplicado" → ya existe (si tu BD lo contempla), false → error
     $resultado = TiendaBD::insertarTienda($tienda);
 }
 ?>
@@ -36,15 +30,19 @@ if (empty($errores)) {
   <meta charset="UTF-8">
   <title>Resultado - Tienda</title>
   <link rel="stylesheet" href="../../estilos/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../estilos/estilos.css">
 </head>
-<body class="p-4">
+<body class="pagina_fondo">
 
-<div class="container">
-  <div class="card text-center">
-    <div class="card-body">
+  <!-- Contenedor central -->
+  <div class="contenedor_login">
+    <h1 class="titulo_principal">RESULTADO</h1>
+    <p class="texto_descriptivo">Estado de la operación sobre tiendas</p>
+
+    <div class="formulario_login text-center">
       <?php
       if (!empty($errores)) {
-          echo '<h5 class="card-title text-danger">❌ Error en el formulario.</h5>';
+          echo '<h5 class="text-danger">❌ Error en el formulario.</h5>';
           echo '<ul class="text-start">';
           foreach ($errores as $e) {
               echo "<li>$e</li>";
@@ -52,21 +50,20 @@ if (empty($errores)) {
           echo '</ul>';
       } else {
           if ($resultado === true) {
-              echo '<h5 class="card-title text-success">✅ Tienda registrada correctamente.</h5>';
+              echo '<h5 class="text-success">✅ Tienda registrada correctamente.</h5>';
           } elseif ($resultado === "duplicado") {
-              echo '<h5 class="card-title text-warning">⚠️ Ya existe una tienda con esos datos.</h5>';
+              echo '<h5 class="text-warning">⚠️ Ya existe una tienda con esos datos.</h5>';
           } else {
-              echo '<h5 class="card-title text-danger">❌ Error al registrar la tienda.</h5>';
+              echo '<h5 class="text-danger">❌ Error al registrar la tienda.</h5>';
           }
       }
       ?>
       <div class="mt-4 d-flex justify-content-center gap-3">
         <a href="../../../formularioGestionDatos.php" class="btn btn-primary">Volver a gestión de datos</a>
-        <a href="../../../index.html" class="btn btn-secondary">Ir a inicio</a>
+        <a href="../../../index.php" class="btn btn-secondary">Ir a inicio</a>
       </div>
     </div>
   </div>
-</div>
 
 </body>
 </html>

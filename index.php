@@ -10,6 +10,7 @@
 
     <!-- CSS propio -->
     <link rel="stylesheet" href="php/estilos/estilos.css">
+    <link rel="icon" href="php/estilos/imagenes/Game-logo.png">
 </head>
 <body class="pagina_fondo">
 
@@ -23,7 +24,7 @@
     <!-- TITULO BIENVENIDA -->
     <h2 class="titulo_principal text-center my-5">¡Bienvenido a GAME!</h2>
 
-     <!-- SECCIONES -->
+    <!-- SECCIONES -->
     <div class="container my-5">
         <div class="row justify-content-center">
             <!-- Gestionar Videojuegos -->
@@ -42,7 +43,7 @@
 
 
             <!-- Gestionar Trabajadores -->
-            <a href="formularioTrabajador.html" class="col-md-4 text-decoration-none">
+            <a href="formularioTrabajador.php" class="col-md-4 text-decoration-none">
                 <div class="contenedor_index section-card">
                     <img src="php/estilos/imagenes/trabajador.png" alt="Trabjadores">
                     <h3 class="titulo_principal">Gestionar trabajadores</h3>
@@ -55,7 +56,7 @@
                 <div class="contenedor_index section-card">
                     <img src="php/estilos/imagenes/lupa.png" alt="Búsquedas">
                     <h3 class="titulo_principal">Búsquedas</h3>
-                    <p class="texto_descriptivo">Listar los datos de los videojuegos y/o trabajadores de la tienda.</p>
+                    <p class="texto_descriptivo">Listar los datos de los videojuegos y trabajadores de la tienda.</p>
                 </div>
             </a>
         </div>

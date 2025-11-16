@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <title>Gestión de Datos - Game</title>
   <link rel="stylesheet" href="php/estilos/css/bootstrap.min.css">
-  <link rel="stylesheet" href="php/estilos/estilos.css">
+  <link rel="stylesheet" href="php/estilos/estilosDatos.css">
   <link rel="icon" href="php/estilos/imagenes/Game-logo.png">
 </head>
 
@@ -13,7 +13,7 @@
     <!-- HEADER -->
     <header class="d-flex justify-content-between align-items-center flex-wrap contenedor_index px-3">
         <!-- Logo -->
-        <a href="index.html">
+        <a href="index.php">
             <img src="php/estilos/imagenes/Game-logo.png" alt="GAME" style="max-width:80px;">
         </a>
 
@@ -30,7 +30,7 @@
         <!-- Gestionar trabajadores -->
         <div class="text-center mx-3">
             <h6 class="m-0">Gestionar trabajadores</h6>
-            <a href="formularioTrabajador.html">
+            <a href="formularioTrabajador.php">
                 <img src="php/estilos/imagenes/trabajador.png" alt="Trabajadores" style="width:40px;" class="mt-1">
             </a>
         </div>
@@ -52,10 +52,10 @@
     <h1 class="titulo_principal">GESTIÓN DE TIENDA, VIDEOJUEGO Y PLATAFORMA</h1>
     <p class="texto_descriptivo">Mantenimiento Datos del sistema</p>
 
-    <div class="row">
+    <div class="row g-4">
 
       <!-- Columna Tienda -->
-      <div class="col-md-4">
+      <div class="col-12 col-lg-4">
         <form class="formulario_login" action="php/src/controladores/registroTienda.php" method="post">
           <h4 class="text-center mb-3">Tienda</h4>
           <div class="campo_input">
@@ -75,7 +75,7 @@
       </div>
 
       <!-- Columna Videojuego -->
-      <div class="col-md-4">
+      <div class="col-12 col-lg-4">
         <form class="formulario_login" action="php/src/controladores/registroVideojuego.php" method="post">
           <h4 class="text-center mb-3">Videojuego</h4>
           <div class="campo_input">
@@ -93,7 +93,7 @@
       </div>
 
       <!-- Columna Plataforma -->
-      <div class="col-md-4">
+      <div class="col-12 col-lg-4">
         <form class="formulario_login" action="php/src/controladores/registroPlataforma.php" method="post">
           <h4 class="text-center mb-3">Plataforma</h4>
           <div class="campo_input">
