@@ -59,7 +59,7 @@ if (empty($errores)) {
       ?>
       <div class="mt-4 d-flex justify-content-center gap-3">
         <a href="../../../formularioGestionDatos.php" class="btn btn-primary">Volver a gestión de datos</a>
-        <a href="../../../index.html" class="btn btn-secondary">Ir a inicio</a>
+        <a href="../../../index.php" class="btn btn-secondary">Ir a inicio</a>
       </div>
     </div>
   </div>

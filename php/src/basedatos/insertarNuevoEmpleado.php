@@ -83,7 +83,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $resultado = TrabajadorBD::insertarTrabajador($trabajador);
 
     if ($resultado === true) {
-        echo "<script>alert('Empleado registrado correctamente.'); window.location.href='../../../index.html';</script>";
+        echo "<script>alert('Empleado registrado correctamente.'); window.location.href='../../../index.php';</script>";
     } else {
         echo "<script>alert('Error al registrar el empleado.'); history.back();</script>";
     }

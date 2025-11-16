@@ -25,7 +25,7 @@
             </div>
             <button type="submit" class="boton_accion">Entrar</button>
         </form>
-    </div>
+    </div> 
 
 </body>
 </html>

@@ -54,7 +54,7 @@
         <h1 class="titulo_principal">GESTIÓN DE STOCK</h1>
         <p class="texto_descriptivo">Selecciona tienda, videojuego y plataforma para gestionar el stock</p>
 
-        <form class="formulario_login" action="php/src/controladores/registroSock.php" method="post">
+        <form class="formulario_login" action="php/src/controladores/registroStock.php" method="post">
 
             <!-- Selección de tienda -->
             <div class="campo_input">

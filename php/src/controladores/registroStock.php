@@ -77,7 +77,7 @@ if (StockTiendaBD::existeStock($idTienda, $idVideojuego, $idPlataforma)) {
       ?>
       <div class="mt-4 d-flex justify-content-center gap-3">
         <a href="../../../formularioGestionStock.php" class="btn btn-primary">Seguir gestionando stock</a>
-        <a href="../../../index.html" class="btn btn-secondary">Ir a inicio</a>
+        <a href="../../../index.php" class="btn btn-secondary">Ir a inicio</a>
       </div>
     </div>
   </div>

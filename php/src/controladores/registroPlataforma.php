@@ -22,7 +22,7 @@ if ($nombre) {
 
   <!-- HEADER (opcional, si quieres mantenerlo igual que en formularios) -->
   <header class="d-flex justify-content-between align-items-center flex-wrap contenedor_index px-3">
-      <a href="../../../index.html">
+      <a href="../../../index.php">
           <img src="../../estilos/imagenes/Game-logo.png" alt="GAME" style="max-width:80px;">
       </a>
       <h6 class="m-0 text-white">Resultado operación</h6>
@@ -45,7 +45,7 @@ if ($nombre) {
       ?>
       <div class="mt-4 d-flex justify-content-center gap-3">
         <a href="../../../formularioGestionDatos.php" class="btn btn-primary">Volver a gestión de datos</a>
-        <a href="../../../index.html" class="btn btn-secondary">Ir a inicio</a>
+        <a href="../../../index.php" class="btn btn-secondary">Ir a inicio</a>
       </div>
     </div>
   </div>
