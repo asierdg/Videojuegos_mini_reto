@@ -13,7 +13,7 @@
     <!-- HEADER -->
     <header class="d-flex justify-content-between align-items-center flex-wrap contenedor_index px-3">
         <!-- Logo -->
-        <a href="index.html">
+        <a href="index.php">
             <img src="php/estilos/imagenes/Game-logo.png" alt="GAME" style="max-width:80px;">
         </a>
 
@@ -30,7 +30,7 @@
         <!-- Gestionar trabajadores -->
         <div class="text-center mx-3">
             <h6 class="m-0">Gestionar trabajadores</h6>
-            <a href="formularioTrabajador.html">
+            <a href="formularioTrabajador.php">
                 <img src="php/estilos/imagenes/trabajador.png" alt="Trabajadores" style="width:40px;" class="mt-1">
             </a>
         </div>
