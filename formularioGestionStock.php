@@ -100,16 +100,16 @@
 
             <!-- Precios y unidades -->
             <div class="campo_input">
-                <input type="number" step="0.01" min="0" name="precio_nuevo" placeholder="Precio nuevo (€)" required title="Precio de venta del juego nuevo en euros. Obligatorio.">
+                <input type="number" step="0.01" min="0" max="1000" name="precio_nuevo" placeholder="Precio nuevo (€)" required title="Precio de venta del juego nuevo en euros. Obligatorio.">
             </div>
             <div class="campo_input">
-                <input type="number" step="0.01" min="0" name="precio_seminuevo" placeholder="Precio seminuevo (€)" title="Precio de venta del juego seminuevo en euros. Opcional.">
+                <input type="number" step="0.01" min="0" max="1000"name="precio_seminuevo" placeholder="Precio seminuevo (€)" title="Precio de venta del juego seminuevo en euros. Opcional.">
             </div>
             <div class="campo_input">
-                <input type="number" step="0.01" min="0" name="precio_compra_game" placeholder="Precio compra GAME (€)" required title="Precio al que GAME compra el juego. Obligatorio.">
+                <input type="number" step="0.01" min="0" max="1000" name="precio_compra_game" placeholder="Precio compra GAME (€)" required title="Precio al que GAME compra el juego. Obligatorio.">
             </div>
             <div class="campo_input">
-                <input type="number" name="unidades" min="0" placeholder="Unidades" required title="Número de copias de la operacion para corrección Stock. Obligatorio.">
+                <input type="number" name="unidades" min="0" max="10000" placeholder="Unidades" required title="Número de copias de la operacion para corrección Stock. Obligatorio.">
             </div>
 
             <!-- Movimiento -->
