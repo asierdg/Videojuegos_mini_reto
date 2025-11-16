@@ -126,6 +126,11 @@ $tiendas = obtenerTiendas();
             ¿Ya existe el empleado? 
             <a href="login.php" style="color:#b00284;">Iniciar sesión</a>
         </p>
+
+        <p class="texto_descriptivo" style="margin-top: 15px;">
+            ¿Quiere cambiar el estado?
+            <a href="actualizar.php" style="color:#b00284;">Actualizar</a>
+        </p>
     </div>
 
 </body>
